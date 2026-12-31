@@ -17,6 +17,10 @@ __main__.calculate_entropy = calculate_entropy
 __main__.url_token_extractor = url_token_extractor
 
 app = Flask(__name__)
+@app.route("/")
+def home():
+    return "Crypto Phishing Guard API is running. Use POST /check-url", 200
+
 CORS(app)
 
 MODEL_PATH = os.path.join("models", "best_model.joblib")
